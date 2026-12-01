@@ -414,13 +414,13 @@ $('#chs').innerHTML=CH.map(function(c,i){return'<article class="it ac" role="but
 $$('.ac').forEach(function(a){function t(){var o=a.classList.toggle('open');a.setAttribute('aria-expanded',o)}a.onclick=t;a.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();t()}}});
 $('#aus').innerHTML='<table class="bt"><thead><tr><th>제목</th><th>이름</th></tr></thead><tbody>'+BR.map(function(d){return d[1].map(function(c,i){return'<tr>'+(i==0?'<th scope="row" rowspan="'+d[1].length+'">'+d[0]+'</th>':'')+'<td>'+c+'</td></tr>'}).join('')}).join('')+'</tbody></table>';
 /* ✎ 알림판 사진: 카드 순서(제1~5장)대로 경로를 넣으세요. 예) 'img/01.jpg'. 비워 두면 제목 글자가 보입니다 */
-var IMGS=['','','','',''];
+var IMGS=['img/01.jpg','img/02.jpg','img/03.jpg','img/04.jpg','img/05.jpg'];
 function renderRail(){
 $('#rail').innerHTML=CH.map(function(c,i){return'<div class="bn" role="link" tabindex="0"><div class="im" data-i="'+i+'">'+c[0]+'</div><div class="tx"><b>제'+(i+1)+'장</b><p>'+c[1].slice(0,34)+'…</p></div></div>'}).join('');
 $$('#rail .im').forEach(function(d){var s=IMGS[d.dataset.i];if(!s)return;var m=new Image();m.onload=function(){d.style.backgroundImage='url("'+s+'")';d.firstChild.textContent=''};m.src=s})}
 renderRail();
 /* ✎ 히어로 배경 사진: 경로를 넣으세요. 예) 'img/hero.jpg'. 비워 두면 기본 배경이 보입니다 */
-var HERO='';
+var HERO='img/hero.jpg';
 (function(){var h=$('.hero');if(!HERO||!h)return;var m=new Image();m.onload=function(){h.style.backgroundImage='linear-gradient(#0000008c,#0000008c),url("'+HERO+'")';h.classList.add('img')};m.src=HERO})();
 var rl=$('#rail'),bd=$('#bd'),hold=0,vis=true;
 
@@ -453,8 +453,8 @@ var MAIL='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="cu
 /* ✎ 각자의 애플뮤직 주소: m 값을 빛(최 빛), 서연(주서연) 각각 바꾸세요 */
 var PF=[{n:'령',t:'최 빛',m:'https://music.apple.com/',r:[['계급','경무관'],['직위','수사구조혁신단장'],['키','171cm'],['생일','1974년 11월 20일'],['연락처','02-1111-1111']],l:['주서연과 연인 관계','여기엔','다른 걸 적어요']},{n:'성',t:'주서연',m:'https://music.apple.com/',r:[['계급','경정'],['직위','수사구조혁신단 혁신1팀장'],['키','167cm'],['생일','1986년 2월 17일'],['연락처','02-1111-1111']],l:['최 빛과 연인 관계','여기엔','다른 걸 적어요']}];
 $('#pf').innerHTML=PF.map(function(p,i){return'<article class="pf"><div class="top"><div class="ph" data-p="'+i+'" aria-hidden="true">'+p.n+'</div><div class="pb"><a class="mail" href="'+p.m+'" target="_blank" rel="noopener" aria-label="'+p.t+' 애플뮤직">'+MAIL+'</a><h3>'+p.t+'</h3><dl>'+p.r.map(function(r){return'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'}).join('')+'</dl></div></div><ul>'+p.l.map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul></article>'}).join('');
-/* ✎ 페어 프로필 사진: [령, 성] 순서로 경로를 넣으세요. 예) 'img/ryeong.jpg'. 비워 두면 글자(령/성)가 보입니다 */
-var PFIMG=['',''];
+/* ✎ 페어 프로필 사진: [령, 성] 순서로 경로를 넣으세요. 예) 'img/빛.jpg'. 비워 두면 글자가 보입니다 */
+var PFIMG=['img/c.jpg','img/y.jpg'];
 $$('#pf .ph').forEach(function(d){var s=PFIMG[d.dataset.p];if(!s)return;var m=new Image();m.onload=function(){d.style.backgroundImage='url("'+s+'")';d.textContent='';d.setAttribute('role','img');d.removeAttribute('aria-hidden')};m.src=s});
 var NOTI=['낮 가리는 탓에 마음 위주 교류 지향하지만 선멘션 등 먼저 다가와주시는 것 환영합니다 (+드림 얘기, 일상, 드섞 등)','트정은 악의 없이 블언블하며 불호 요소나 지뢰는 기능 사용합니다','작품 내 타 캐릭터(황시목, 한여진, 서동재 등) 와 여러 관계와 깊은 서사 있습니다','본체나 동일 낮 작품 캐릭터 언급 존재합니다'],NG=['온리 성향 강해 겹드림 못 봅니다 발견 시 기능 사용해요 (본체 필모 드림도 보기 힘듭니다)','이외 알아서 피해요'];
 var li=function(a){return a.map(function(x){return'<li>'+x+'</li>'}).join('')};
@@ -484,13 +484,14 @@ $('#q').addEventListener('keydown',function(e){if(e.key!='Enter')return;var v=th
 var BOT_NAME='AI 상담 도우미',BOT_SUB='빛서연 포털';
 var CHAT_DATE='2026. 12. 1. (화)';
 var CHAT=[
-['bot','안녕하세요. 수사구조혁신단 AI 상담 도우미입니다.\n무엇을 도와드릴까요?','오후 10:12'],
+['bot','안녕하세요. 수사구조혁신팀 AI 상담 도우미입니다.\n무엇을 도와드릴까요?','오후 10:12'],
 ['me','최 빛 단장님 지금 어디 계세요?','오후 10:13'],
 ['bot','해당 정보는 안내해 드릴 수 없습니다.\n다만 오늘 퇴근 이후 일정은 "비어 있음"으로 확인됩니다.','오후 10:13'],
 ['me','그럼 주서연 팀장은요?','오후 10:14'],
 ['bot','같은 시간대 일정이 "비어 있음"입니다.\n두 분의 퇴근 시간이 일치하는 것으로 보입니다.','오후 10:14'],
 ['me','우연이겠죠?','오후 10:15'],
-['bot','최근 30일 데이터상 우연으로 보기는 어렵습니다.\n추가 문의가 있으시면 말씀해 주세요.','오후 10:15']
+['bot','최근 30일 데이터상 우연으로 보기는 어렵습니다.','오후 10:15']
+['bot','추가 문의가 있으시면 말씀해 주세요.','오후 10:15']
 ];
 (function(){var cb=$('#cb'),cl=$('#cl'),cp=$('#cp'),cbd=$('#cbody');
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -501,7 +502,7 @@ cl.onclick=function(){set(!cb.classList.contains('open'))};
 $('#cx').onclick=function(){set(false);cl.focus()};
 addEventListener('keydown',function(e){if(e.key=='Escape'&&cb.classList.contains('open')){set(false);cl.focus()}})})();
 /* ✎ 배경음악: 음원 파일 경로나 주소를 넣으세요. 예) 'audio/song.mp3'. 비워 두면 눌러도 재생되지 않습니다 */
-var BGM='';
+var BGM='audio/song.mp3';
 (function(){var b=$('#mu'),a=null;
 function off(){b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','음악 재생')}
 b.onclick=function(){
