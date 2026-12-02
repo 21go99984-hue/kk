@@ -331,6 +331,19 @@ nav a[aria-current=page]{box-shadow:none}
 .ci input{flex:1;min-width:0;height:34px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);padding:0 14px;font:inherit;font-size:12px}
 .ci button{border:0;border-radius:999px;background:var(--soft);color:var(--mid);padding:0 14px;font-size:12px;cursor:default}
 .two{grid-template-columns:1fr}
+/* gallery dial + AU */
+@media(max-width:760px){nav a{font-size:12px}}
+.gl{position:relative;max-width:520px;margin:18px auto 0}
+.gt{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline:0}
+.gt::-webkit-scrollbar{display:none}
+.gs{position:relative;flex:0 0 100%;aspect-ratio:2/3;scroll-snap-align:center;scroll-snap-stop:always;background:var(--soft);overflow:hidden}
+.gs .gx{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--mid);letter-spacing:.02em}
+.gs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.ga{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);opacity:.85;display:grid;place-items:center;padding:0;z-index:2}
+.ga.p{left:10px}.ga.n{right:10px}
+@media(hover:none){.ga{display:none}}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tg span{font-size:10.5px;color:var(--mid);border:1px solid var(--line);padding:1px 8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -338,7 +351,7 @@ nav a[aria-current=page]{box-shadow:none}
 <div class="util"><div class="w"><span><b>이 페이지는 공식 빛서연 포털입니다.</b></span><span class="ur"><button id="mu" class="mu" type="button" aria-label="음악 재생" aria-pressed="false"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button><button id="th">화면 모드</button></span></div></div>
 <header class="hd"><div class="w">
 
-<nav id="nav" aria-label="주 메뉴"><a href="#home">홈</a><a href="#story">스토리</a><a href="#pair">페어</a><a href="#list">리스트</a><a href="#etc">etc</a></nav>
+<nav id="nav" aria-label="주 메뉴"><a href="#home">Home</a><a href="#story">Story</a><a href="#pair">Pair</a><a href="#au">AU</a><a href="#gallery">Gallery</a><a href="#list">List</a><a href="#etc">etc</a></nav>
 <button class="sb" id="sb" aria-label="검색" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 </div><div class="sp" id="sp" hidden><div class="w"><div class="sf"><input type="search" id="q" placeholder="검색어를 입력하세요" aria-label="검색"><button type="button" id="sx">닫기</button></div><b class="rh">최근 검색어</b><ul id="rc"></ul></div></div></header>
 
@@ -360,6 +373,10 @@ nav a[aria-current=page]{box-shadow:none}
 <!-- PAIR -->
 <div data-v="pair" hidden><div class="pg"><h1>소속 경찰 <b>소개</b></h1><p class="sub">경찰청 — 수사구조혁신팀</p>
 <div class="ls" id="pf"></div></div></div>
+<!-- AU -->
+<div data-v="au" hidden><div class="pg"><h1>또 다른 <b>세계선</b></h1><p class="sub">같은 두 사람, 다른 세계 — 눌러서 펼쳐 보세요</p><div class="ls" id="aul"></div></div></div>
+<!-- GALLERY -->
+<div data-v="gallery" hidden><div class="pg"><h1>기록 <b>갤러리</b></h1><p class="sub">좌우로 넘겨 보세요</p><div class="gl"><div class="gt" id="gt" tabindex="0" aria-label="갤러리, 좌우로 넘기기"></div><button type="button" class="ga p" id="gp" aria-label="이전">‹</button><button type="button" class="ga n" id="gn" aria-label="다음">›</button></div></div></div>
 <!-- LIST -->
 <div data-v="list" hidden><div class="pg"><h1>배려 <b>리스트</b></h1><p class="sub">더 이상 찾아가지 않는 드림 존재해요</p><div class="tw" id="aus"></div></div></div>
 <!-- ETC -->
@@ -371,11 +388,11 @@ nav a[aria-current=page]{box-shadow:none}
 
 <div class="w" data-v="home"><section class="sec"><span class="tag">기념일</span><p class="lead">기억해야 할 날을<br>미리 알려드립니다.</p>
 <div class="g3" id="g3"></div>
-<div class="info"><div class="stf"><b>바로 가기<small>관련 정보</small></b><a href="#story">스토리</a><a href="#pair">페어</a><a href="#list">리스트</a><a href="#etc">etc</a></div><div class="ev"><b>오늘의 기록</b><span id="today"></span></div></div></section></div>
+<div class="info"><div class="stf"><b>바로 가기<small>관련 정보</small></b><a href="#story">Story</a><a href="#pair">Pair</a><a href="#au">AU</a><a href="#gallery">Gallery</a><a href="#list">List</a><a href="#etc">etc</a></div><div class="ev"><b>오늘의 기록</b><span id="today"></span></div></div></section></div>
 
 <footer class="ft"><div class="w">
 <div class="sel"><select aria-label="스토리 바로가기" data-go><option value="">스토리 바로가기</option><option value="#story">빛과 서연의 시간</option></select><select aria-label="배려 리스트" data-go><option value="">리스트 바로가기</option><option value="#list">배려 리스트</option></select><select aria-label="링크" data-go><option value="">외부 링크</option></select><select aria-label="안내" data-go><option value="">안내</option><option value="#etc">주의사항</option></select></div>
-<div class="fl"><a href="#etc">주의사항</a><a href="#pair">페어 소개</a><a href="#list">배려 리스트</a></div>
+<div class="fl"><a href="#etc">주의사항</a><a href="#pair">페어 소개</a><a href="#au">AU</a><a href="#gallery">Gallery</a><a href="#list">배려 리스트</a></div>
 <p>운영자 yxnchb · 문의는 애스크로 부탁드립니다.</p>
 <p>본 페이지는 드림을 위한 패러디 포털이며 실제 기관과 무관합니다.</p>
 <p>COPYRIGHT © brokenglasces</p></div></footer>
@@ -413,6 +430,18 @@ var FULL=['아버지 덕이 없을 순 없겠지만 악착같이 일에만 전�
 $('#chs').innerHTML=CH.map(function(c,i){return'<article class="it ac" role="button" tabindex="0" aria-expanded="false"><div class="hd2"><div><small>제'+(i+1)+'장</small><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div><span class="chev" aria-hidden="true">▾</span></div><div class="bd"><div><p class="full">'+FULL[i]+'</p></div></div></article>'}).join('');
 $$('.ac').forEach(function(a){function t(){var o=a.classList.toggle('open');a.setAttribute('aria-expanded',o)}a.onclick=t;a.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();t()}}});
 $('#aus').innerHTML='<table class="bt"><thead><tr><th>제목</th><th>이름</th></tr></thead><tbody>'+BR.map(function(d){return d[1].map(function(c,i){return'<tr>'+(i==0?'<th scope="row" rowspan="'+d[1].length+'">'+d[0]+'</th>':'')+'<td>'+c+'</td></tr>'}).join('')}).join('')+'</tbody></table>';
+/* ✎ AU 목록: ['번호','제목','한 줄 소개',['태그',...],'본문'] 한 줄이 카드 하나입니다 */
+var AU=[['AU 01','제목을 적어 주세요','한 줄 소개를 적어 주세요',['태그1','태그2'],'여기에 설정과 줄거리를 적어 주세요.'],['AU 02','제목을 적어 주세요','한 줄 소개를 적어 주세요',['태그1','태그2'],'여기에 설정과 줄거리를 적어 주세요.'],['AU 03','제목을 적어 주세요','한 줄 소개를 적어 주세요',['태그1','태그2'],'여기에 설정과 줄거리를 적어 주세요.']];
+$('#aul').innerHTML=AU.map(function(a){return'<article class="it ac" role="button" tabindex="0" aria-expanded="false"><div class="hd2"><div><small>'+a[0]+'</small><h3>'+a[1]+'</h3><p>'+a[2]+'</p><div class="tg">'+a[3].map(function(t){return'<span>'+t+'</span>'}).join('')+'</div></div><span class="chev" aria-hidden="true">▾</span></div><div class="bd"><div><p class="full">'+a[4]+'</p></div></div></article>'}).join('');
+$$('#aul .ac').forEach(function(a){function t(){var o=a.classList.toggle('open');a.setAttribute('aria-expanded',o)}a.onclick=t;a.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();t()}}});
+/* ✎ 갤러리: 사진 경로를 순서대로 넣으세요. 파일이 없으면 빈 칸으로 보입니다 */
+var GAL=['img/g01.jpg','img/g02.jpg','img/g03.jpg','img/g04.jpg','img/g05.jpg','img/g06.jpg','img/g07.jpg','img/g08.jpg'];
+(function(){var gt=$('#gt');
+GAL.forEach(function(src,i){var f=document.createElement('figure');f.className='gs';f.style.margin='0';var tx=document.createElement('span');tx.className='gx';tx.textContent='Gallery '+String(i+1).padStart(2,'0');f.appendChild(tx);gt.appendChild(f);
+if(src){var im=new Image();im.draggable=false;im.alt='';im.onload=function(){tx.remove();f.appendChild(im)};im.src=src}});
+function mv(d){gt.scrollBy({left:d*gt.clientWidth,behavior:'smooth'})}
+$('#gp').onclick=function(){mv(-1)};$('#gn').onclick=function(){mv(1)};
+gt.addEventListener('keydown',function(e){if(e.key=='ArrowRight'){e.preventDefault();mv(1)}if(e.key=='ArrowLeft'){e.preventDefault();mv(-1)}})})();
 /* ✎ 알림판 사진: 카드 순서(제1~5장)대로 경로를 넣으세요. 예) 'img/01.jpg'. 비워 두면 제목 글자가 보입니다 */
 var IMGS=['img/01.jpg','img/02.jpg','img/03.jpg','img/04.jpg','img/05.jpg'];
 function renderRail(){
@@ -463,7 +492,7 @@ $('#me').innerHTML='<article class="pf"><div class="top"><div class="ph" aria-hi
 var MEIMG='img/me.jpg';
 (function(){var d=$('#me .ph');if(!MEIMG||!d)return;var m=new Image();m.onload=function(){d.style.backgroundImage='url("'+MEIMG+'")';d.textContent='';d.setAttribute('role','img');d.removeAttribute('aria-hidden')};m.src=MEIMG})();
 addEventListener('pointerdown',function(e){var t=e.target.closest&&e.target.closest('button,nav a,.qk a,.stf a,.it,.c3,.bn,.sns a,.mail,.hb a');if(!t)return;var h=t;var r=h.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,x=document.createElement('span');x.className='rp';x.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';h.appendChild(x);setTimeout(function(){x.remove()},650);if(h.matches('i,button,.sns a,.mail')){h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop')}});
-function route(){var h=(location.hash||'#home').slice(1);if(['home','story','pair','list','etc'].indexOf(h)<0)h='home';
+function route(){var h=(location.hash||'#home').slice(1);if(['home','story','pair','au','gallery','list','etc'].indexOf(h)<0)h='home';
 clearTimeout(route._t);var vs=$$('[data-v]').filter(function(e){return!e.hidden&&e.dataset.v!=h});function sw(){$$('[data-v]').forEach(function(e){e.hidden=e.dataset.v!=h;e.classList.remove('out');if(!e.hidden){e.style.animation='none';void e.offsetWidth;e.style.animation='vin2 .55s cubic-bezier(.22,1,.36,1) backwards'}});scrollTo(0,0);if(pend!=null){var ci=pend;pend=null;setTimeout(function(){focusCh(ci)},350)}}if(vs.length&&route.go&&!matchMedia('(prefers-reduced-motion:reduce)').matches){vs.forEach(function(e){e.style.animation='none';e.classList.add('out')});route._t=setTimeout(sw,200)}else sw();
 $$('#nav a').forEach(function(a){if(a.getAttribute('href')=='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});ind()}
 /* ✎ 최근 검색어: [표시할 말, 누르면 이동할 곳]. 실제 검색은 아니고 보여주기용입니다 */
@@ -481,7 +510,7 @@ document.addEventListener('pointerdown',function(e){if(!sp.hidden&&!e.target.clo
 var IND=document.createElement('span');IND.className='ind';IND.style.transition='none';$('#nav').appendChild(IND);
 function ind(){var a=$('#nav a[aria-current]');if(!a)return;IND.style.width=a.offsetWidth+'px';IND.style.transform='translateX('+a.offsetLeft+'px)'}
 addEventListener('hashchange',route);addEventListener('resize',ind);addEventListener('load',ind);route();route.go=true;requestAnimationFrame(function(){requestAnimationFrame(function(){IND.style.transition=''})});
-$('#q').addEventListener('keydown',function(e){if(e.key!='Enter')return;var v=this.value.trim();var m={'스토리':'story','페어':'pair','리스트':'list','au':'list','etc':'etc','주의':'etc'};for(var k in m)if(v.toLowerCase().indexOf(k)>-1){location.hash='#'+m[k];return}});
+$('#q').addEventListener('keydown',function(e){if(e.key!='Enter')return;var v=this.value.trim();var m={'스토리':'story','story':'story','페어':'pair','pair':'pair','리스트':'list','list':'list','au':'au','갤러리':'gallery','gallery':'gallery','배려':'list','etc':'etc','주의':'etc'};for(var k in m)if(v.toLowerCase().indexOf(k)>-1){location.hash='#'+m[k];return}});
 /* ✎ 챗봇 위젯: 열면 아래 대화가 한꺼번에 보입니다 (실시간 아님)
    CHAT 한 줄 = ['bot' 또는 'me', '말풍선 내용', '시간']. \n 으로 줄바꿈 */
 var BOT_NAME='AI 상담 도우미',BOT_SUB='빛서연 포털';
