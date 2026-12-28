@@ -435,7 +435,7 @@ var AU=[['AU 01','비숲여고 선생님 AU','선배와 후배였던 시간들�
 $('#aul').innerHTML=AU.map(function(a){return'<article class="it ac" role="button" tabindex="0" aria-expanded="false"><div class="hd2"><div><small>'+a[0]+'</small><h3>'+a[1]+'</h3><p>'+a[2]+'</p><div class="tg">'+a[3].map(function(t){return'<span>'+t+'</span>'}).join('')+'</div></div><span class="chev" aria-hidden="true">▾</span></div><div class="bd"><div><p class="full">'+a[4]+'</p></div></div></article>'}).join('');
 $$('#aul .ac').forEach(function(a){function t(){var o=a.classList.toggle('open');a.setAttribute('aria-expanded',o)}a.onclick=t;a.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();t()}}});
 /* ✎ 갤러리: 사진 경로를 순서대로 넣으세요. 파일이 없으면 빈 칸으로 보입니다 */
-var GAL=['vllo_snapshot.PNG','img/g02.jpg','img/g03.jpg','img/g04.jpg','img/g05.jpg','img/g06.jpg','img/g07.jpg','img/g08.jpg'];
+var GAL=['photo1.jpg.PNG','img/g02.jpg','img/g03.jpg','img/g04.jpg','img/g05.jpg','img/g06.jpg','img/g07.jpg','img/g08.jpg'];
 (function(){var gt=$('#gt');
 GAL.forEach(function(src,i){var f=document.createElement('figure');f.className='gs';f.style.margin='0';var tx=document.createElement('span');tx.className='gx';tx.textContent='Gallery '+String(i+1).padStart(2,'0');f.appendChild(tx);gt.appendChild(f);
 if(src){var im=new Image();im.draggable=false;im.alt='';im.onload=function(){tx.remove();f.appendChild(im)};im.src=src}});
